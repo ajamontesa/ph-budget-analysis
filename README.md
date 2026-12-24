@@ -8,9 +8,10 @@ tracing each peso from the Executive's proposal (NEP) through enactment
 added to the most recent reviews.
 
 **Live site:** <https://ajamontesa.github.io/ph-budget-analysis/index.html> —
-the home page opens with four whole-of-budget reports, newest budget stage
-first: an assessment of the Senate Finance Committee's report on the FY 2027
-budget bill (Committee Report No. 131; subject to plenary amendments), an
+the home page opens with five whole-of-budget reports, newest budget stage
+first: an assessment of the FY 2027 budget bill as enrolled after the bicameral
+conference (ratified 23 December 2026; pending the President's signature and any
+line-item vetoes), an assessment of the Senate's third-reading version, an
 assessment of the House's FY 2027 budget bill, an assessment of the President's
 FY 2027 NEP, and a macro-fiscal backdrop. It then links to every published
 department report, **special-funds** reviews of the lump-sum Special Purpose Funds
@@ -35,7 +36,8 @@ budget-analysis/
 │   ├── index.Rmd                  # landing page -> knits to index.html
 │   ├── Macro_Fiscal_Situation.Rmd # macro-fiscal backdrop -> macro-fiscal.html (pulls live data, see below)
 │   ├── NEP_2027_Overall_Assessment.Rmd # whole-of-budget FY 2027 NEP assessment -> nep-2027-assessment.html
-│   ├── SGAB_2027_Assessment.Rmd    # Senate FY 2027 GAB committee report assessment -> sgab-2027-assessment.html
+│   ├── GAA_2027_Assessment.Rmd     # FY 2027 enrolled bill (bicam) assessment -> gaa-2027-assessment.html
+│   ├── SGAB_2027_Assessment.Rmd    # Senate FY 2027 GAB third-reading assessment -> sgab-2027-assessment.html
 │   ├── HGAB_2027_Assessment.Rmd    # House FY 2027 GAB assessment -> hgab-2027-assessment.html
 │   ├── DAR_OSEC_Budget_Analysis.Rmd
 │   ├── DA_Budget_Analysis.Rmd
@@ -57,7 +59,8 @@ budget-analysis/
     ├── index.html
     ├── agency-budget-utilization.html  # embed page: frames the agency-level Connect Cloud dashboard
     ├── pap-browser.html                # embed page: frames the P/A/P-level Connect Cloud dashboard
-    ├── sgab-2027-assessment.html        # Senate committee report assessment (featured, leads the page)
+    ├── gaa-2027-assessment.html         # FY 2027 enrolled bill (bicam) assessment (featured, leads the page)
+    ├── sgab-2027-assessment.html        # Senate third-reading assessment (featured)
     ├── hgab-2027-assessment.html        # House FY 2027 GAB assessment (featured)
     ├── hgab-2027-assessment-deck.html   # xaringan deck of the House assessment
     ├── hgab-2027-assessment.pdf         # print edition of the House assessment
@@ -117,18 +120,19 @@ CPI series) live at knit time from the public
 medium-term fiscal targets (MTFF) are embedded in the Rmd itself. So it re-knits
 from just the `.Rmd` with a network connection, and no macro workbook is
 committed here. It, the FY 2027 NEP overall assessment (`nep-2027-assessment.html`), the
-House FY 2027 GAB assessment (`hgab-2027-assessment.html`), and the Senate committee
-report assessment (`sgab-2027-assessment.html`) are the four featured
-top-level reports, placed on the landing page by the `features` table in
+House FY 2027 GAB assessment (`hgab-2027-assessment.html`), the Senate third-reading
+assessment (`sgab-2027-assessment.html`), and the enrolled-bill assessment
+(`gaa-2027-assessment.html`) are the five featured top-level reports, placed on the landing page by the `features` table in
 `reports/index.Rmd` (edit, reorder, or clear that table to change them). They
 render right after the dashboards and before the department reports, ordered
-newest budget stage first: Senate committee report, House bill, NEP, then the
-macro-fiscal backdrop. The three FY 2027 assessments read `Compiled_-_PAPs.xlsx`,
+newest budget stage first: enrolled bill, Senate bill, House bill, NEP, then the
+macro-fiscal backdrop. The four FY 2027 assessments read `Compiled_-_PAPs.xlsx`,
 `Compiled_-_DPWH.xlsx` and `PH_Budget_Data_Set.xlsx` from `data/`, and pull the
 macro series from PH-Econ-Data at knit time (falling back to `data/dashboardData.RData`).
-The Senate report compares government corporations at program level only, because
-neither chamber's bill itemizes them further; it should be re-knit from the
-third-reading print once the Senate passes the bill.
+The Senate and enrolled-bill reports compare government corporations at program
+level only, because the bills don't itemize them further. The enrolled-bill
+assessment covers the bicameral conference version before signature; once the
+President signs, it should be re-knit against the GAA and the veto message.
 
 ## Workflow
 
@@ -192,10 +196,11 @@ third-reading print once the Senate passes the bill.
 - **Scope:** Current New Appropriations only — excludes Continuing and
   Automatic Appropriations and Special Purpose Fund transfers.
 - **Coverage:** NEP (proposed) for FY 2018-2026, extended to FY 2027 in the
-  most recent reviews (the FY 2027 GAA is not yet enacted); GAA (enacted) for
-  FY 2018-2026; the FY 2027 House bill (HB 10858, third-reading print) and the
-  Senate committee report (CR 131, 20 November 2026) in `Compiled_-_PAPs.xlsx`
-  and `Compiled_-_DPWH.xlsx`; execution measures (Adjusted Allotments,
+  most recent reviews (the FY 2027 GAA is not yet signed); GAA (enacted) for
+  FY 2018-2026; the FY 2027 House bill (HB 10858, third-reading print), the
+  Senate third-reading version (10 December 2026), and the enrolled bill
+  (bicameral conference report ratified 23 December 2026) in `Compiled_-_PAPs.xlsx`,
+  with the House and Senate versions also in `Compiled_-_DPWH.xlsx`; execution measures (Adjusted Allotments,
   Obligations, Disbursements) for FY 2018-2025.
 - **Source:** DBM-published budget and execution data.
 - **DPWH exception:** The DPWH review is department-wide (not OSec-only) and
